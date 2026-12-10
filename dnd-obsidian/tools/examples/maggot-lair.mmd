@@ -1,0 +1,15 @@
+flowchart LR
+  R1["1. Portal Chamber"]
+  R2["2. Flesh Nursery"]
+  R3["3. Harvest Pens"]
+  R4["4. Feeding Pit (bridge)"]
+  R5["5. Maggot Queen's Nest"]
+  E1(["Church portal"])
+  E2(["Rat burrow"])
+  R3 --- R4
+  R4 --- R5
+  R1 --- R2
+  R2 --- R3
+  R2 --- R4
+  E1 --> R1
+  E2 --> R3

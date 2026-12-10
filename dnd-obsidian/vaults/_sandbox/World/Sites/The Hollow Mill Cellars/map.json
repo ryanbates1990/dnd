@@ -1,0 +1,44 @@
+{
+  "title": "The Hollow Mill Cellars",
+  "rooms": [
+    {"id": "1", "name": "Hatch cellar", "x": 0, "y": 4, "w": 6, "h": 5},
+    {"id": "2", "name": "Cold store", "x": 10, "y": 3, "w": 10, "h": 7},
+    {"id": "3", "name": "Tallow Hands stash", "x": 23, "y": 3, "w": 8, "h": 7},
+    {"id": "4", "name": "Sleepers' gallery", "x": 10, "y": 13, "w": 10, "h": 6},
+    {"id": "5", "name": "Drowned stair", "x": 22, "y": 15, "w": 10, "h": 5},
+    {"id": "6", "name": "Bell cistern", "x": 34, "y": 12, "w": 10, "h": 10},
+    {"id": "7", "name": "Outfall culvert", "x": 36, "y": 4, "w": 6, "h": 5}
+  ],
+  "corridors": [
+    {"x": 6, "y": 6, "w": 4, "h": 1},
+    {"x": 20, "y": 6, "w": 3, "h": 1},
+    {"x": 14, "y": 10, "w": 1, "h": 3},
+    {"x": 26, "y": 10, "w": 1, "h": 5},
+    {"x": 20, "y": 16, "w": 2, "h": 1},
+    {"x": 32, "y": 17, "w": 2, "h": 1},
+    {"x": 39, "y": 9, "w": 1, "h": 3}
+  ],
+  "doors": [
+    {"x": 9, "y": 6, "side": "e"},
+    {"x": 22, "y": 6, "side": "e"},
+    {"x": 14, "y": 12, "side": "s"},
+    {"x": 26, "y": 14, "side": "s"},
+    {"x": 33, "y": 17, "side": "e"},
+    {"x": 39, "y": 11, "side": "s"}
+  ],
+  "features": [
+    {"x": 12, "y": 5, "kind": "enemy", "label": "Tallow Hands patrol (4 Bandits)"},
+    {"x": 17, "y": 8, "kind": "hazard", "label": "Tallow-slick floor by the crate racks"},
+    {"x": 27, "y": 5, "kind": "enemy", "label": "Dessa Rook (Bandit Captain) and 3 Bandits"},
+    {"x": 29, "y": 8, "kind": "treasure", "label": "Smugglers' stash and ledger"},
+    {"x": 15, "y": 16, "kind": "other", "label": "Tam Voss and 4 sleepers"},
+    {"x": 27, "y": 17, "kind": "enemy", "label": "3 Giant Crabs in the flooded stair"},
+    {"x": 38, "y": 17, "kind": "enemy", "label": "Green Hag (the Drowned Lady)"},
+    {"x": 40, "y": 14, "kind": "other", "label": "The mill bell"},
+    {"x": 38, "y": 6, "kind": "treasure", "label": "Smugglers' skiff"}
+  ],
+  "entrances": [
+    {"x": 2, "y": 4, "side": "n", "name": "Cellar hatch", "kind": "main"},
+    {"x": 41, "y": 6, "side": "e", "name": "River outfall", "kind": "unusual"}
+  ]
+}
