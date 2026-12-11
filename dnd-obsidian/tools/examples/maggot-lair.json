@@ -1,0 +1,153 @@
+{
+  "title": "Maggot Queen's Lair (demo layout)",
+  "rooms": [
+    {
+      "id": "1",
+      "name": "Portal Chamber",
+      "x": 0,
+      "y": 4,
+      "w": 8,
+      "h": 7
+    },
+    {
+      "id": "2",
+      "name": "Flesh Nursery",
+      "x": 13,
+      "y": 5,
+      "w": 12,
+      "h": 5
+    },
+    {
+      "id": "3",
+      "name": "Harvest Pens",
+      "x": 13,
+      "y": 12,
+      "w": 12,
+      "h": 8
+    },
+    {
+      "id": "4",
+      "name": "Feeding Pit (bridge)",
+      "x": 30,
+      "y": 0,
+      "w": 14,
+      "h": 20
+    },
+    {
+      "id": "5",
+      "name": "Maggot Queen's Nest",
+      "x": 48,
+      "y": 5,
+      "w": 12,
+      "h": 10
+    }
+  ],
+  "corridors": [
+    {
+      "x": 8,
+      "y": 7,
+      "w": 5,
+      "h": 1
+    },
+    {
+      "x": 18,
+      "y": 10,
+      "w": 1,
+      "h": 2
+    },
+    {
+      "x": 25,
+      "y": 8,
+      "w": 5,
+      "h": 1
+    },
+    {
+      "x": 25,
+      "y": 15,
+      "w": 5,
+      "h": 1
+    },
+    {
+      "x": 44,
+      "y": 9,
+      "w": 4,
+      "h": 1
+    }
+  ],
+  "doors": [
+    {
+      "x": 8,
+      "y": 7,
+      "side": "w"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "side": "e"
+    },
+    {
+      "x": 29,
+      "y": 8,
+      "side": "e"
+    },
+    {
+      "x": 44,
+      "y": 9,
+      "side": "w"
+    }
+  ],
+  "features": [
+    {
+      "x": 3,
+      "y": 7,
+      "kind": "enemy",
+      "label": "Abyssal Scavengers feeding"
+    },
+    {
+      "x": 17,
+      "y": 7,
+      "kind": "hazard",
+      "label": "Egg sacs (DC 12 Dex or 1d6 acid)"
+    },
+    {
+      "x": 20,
+      "y": 16,
+      "kind": "other",
+      "label": "Rat doctors monitoring pens"
+    },
+    {
+      "x": 36,
+      "y": 10,
+      "kind": "hazard",
+      "label": "Narrow bridge, roll d6 hazard each round"
+    },
+    {
+      "x": 31,
+      "y": 18,
+      "kind": "treasure",
+      "label": "Crate: 3 holy water"
+    },
+    {
+      "x": 54,
+      "y": 10,
+      "kind": "enemy",
+      "label": "The Maggot Queen"
+    }
+  ],
+  "entrances": [
+    {
+      "x": 0,
+      "y": 7,
+      "side": "w",
+      "name": "Church portal",
+      "kind": "main"
+    },
+    {
+      "x": 13,
+      "y": 16,
+      "side": "w",
+      "name": "Rat burrow",
+      "kind": "unusual"
+    }
+  ]
+}
