@@ -9,7 +9,7 @@ import os, shutil, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 LIB = os.path.join(ROOT, "library")
 DIRS = ["World/Locations", "World/Sites", "World/NPCs", "World/Factions", "World/Items",
-        "World/Tables", "World/StatBlocks", "Story/Threads", "Story/Arcs", "Story/Party",
+        "World/Tables", "World/StatBlocks", "Story/Threads", "Story/Villains", "Story/Arcs", "Story/Party",
         "Sessions", "Rules", "Templates", ".obsidian"]
 
 def main(name):

@@ -9,7 +9,7 @@ review: homebrew, needs DM review
 ---
 > **Summary:** The Circle's elder; reasonable, and desperate not to lose the whale she lives in.
 
-# Mother Loam
+# Mother Loam (npc)
 *Medium Plant, Lawful Neutral*
 
 **AC** 12  **Initiative** +0 (10)

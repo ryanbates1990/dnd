@@ -74,7 +74,7 @@ flowchart LR
 - **Goal:** keep eating the frost and keep their home alive. They fear the demon-ice more than the party.
 - **Day 0 / Day 1 / Day 2:** Day 0 they feed at the heart, Day 1 they seal the grove, Day 2 their spores overgrow the gut and the whale loses balance.
 - **Reaction trigger:** loud violence or fire in the grove; they flood it with Pacifying Spores.
-- **Toolbox:** [[Mother Loam]] (elder), two [[Myconid Sprout]]s, rapport spores for talking, knowledge of the heart, a safe place to rest.
+- **Toolbox:** [[Mother Loam]] (elder, see her NPC note), two [[Myconid Sprout]]s, rapport spores for talking, knowledge of the heart, a safe place to rest.
 - **If beaten or fleeing:** the sprouts scatter and Mother Loam sues for peace; they will take the party to the heart if it spares the whale.
 
 ### Spore servants
@@ -224,14 +224,14 @@ Combat count: 4 (Rooms 2, 5, 7, 8), plus 2 avoidable (Rooms 3, 6). Rest: Room 3.
 |------|----------|----------|----------------|
 | 1 | 2 [[Shrieker Fungus]], 1 [[Violet Fungus]] (hazard) | 0.25 | yes (easy) |
 | 2 | 6 [[Spore Servant]]s, 2 [[Violet Fungus]]s | 2 | yes (easy) |
-| 3 | [[Mother Loam]] and 2 [[Myconid Sprout]]s (social) | 2 | yes (easy) |
+| 3 | [[Mother Loam (npc)]] and 2 [[Myconid Sprout]]s (social) | 2 | yes (easy) |
 | 5 | [[Otyugh]] and 2 [[Spore Servant]]s | 5.5 | yes (standard; avoidable) |
 | 6 | [[Fire Elemental]] | 5 | yes (standard; avoidable) |
 | 7 | 2 [[Winter Wolf]]s | 6 | yes (standard) |
 | 8 | [[Shambling Mound]] and 4 [[Ice Mephit]]s | 7 | yes (boss) |
 
 ## Review before play
-- Homebrew statblocks to review: [[Spore Servant]], [[Myconid Sprout]], [[Mother Loam]].
+- Homebrew statblocks to review: [[Spore Servant]], [[Myconid Sprout]], [[Mother Loam (npc)]].
 - Reskin: the Rimebloom is a [[Shambling Mound]] and the Heartfire is a [[Fire Elemental]]. Official CR values are unverified against the 2024 Monster Manual.
 - Reward items are placeholders; tune against the DMG.
 - Assumptions made: party level 6 x 4 (Home.md says 3, so it is stale); the ice demon is unnamed; whale is named Aulune.

@@ -2,7 +2,7 @@
 """Check a generated dungeon site folder against the dungeon skill's rules.
 
 Usage: python tools/check_site.py "<vault>/World/Sites/<Name>"
-Checks: frontmatter, map (valid, title = folder name, files exist, entrances/loops),
+Checks (also NPCs/ via check_npc.py): frontmatter, map (valid, title = folder name, files exist, entrances/loops),
 three clues per secret in different rooms, read-aloud 60-120 words and no Avoid-list
 phrases, encounter CR within the ceiling, monsters linked to statblocks in the site's
 StatBlocks folder, no body links to Story notes, and the parent location links to the site.
@@ -172,6 +172,16 @@ def main(folder):
                 errs.append(f"parent note '{pname}' not found")
             elif f"[[{name}]]" not in open(hits[0], encoding="utf-8").read():
                 errs.append(f"parent '{pname}' does not link to [[{name}]] (add it to its ## Sites list)")
+    # NPC notes in the site's NPCs/ folder
+    npc_dir = os.path.join(folder, "NPCs")
+    if os.path.isdir(npc_dir):
+        import check_npc
+        for f in sorted(glob.glob(os.path.join(npc_dir, "*.md"))):
+            e, w = check_npc.check(f)
+            errs += [f"npc {x}" for x in e]; warns += [f"npc {x}" for x in w]
+            nname = os.path.splitext(os.path.basename(f))[0]
+            if f"[[{nname}]]" not in body:
+                errs.append(f"npc {nname}: not linked from the site note (add it to Inhabitants)")
     for w in warns: print("WARN ", w)
     for e in errs: print("ERROR", e)
     print(f"{name}: {len(errs)} errors, {len(warns)} warnings")

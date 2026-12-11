@@ -26,7 +26,7 @@ Planned structure inside each vault. Three layers, each viewable as its own grap
 
 ```
 World/      Regions, Locations, Sites (dungeons + rooms), NPCs, Factions, Items, Tables, StatBlocks   <- what exists in the world
-Story/      Arcs, Threads, Secrets/Clues, Villain plans, Party/ (PC hooks and arcs)                    <- what the campaign is about
+Story/      Arcs, Threads, Secrets/Clues, Villains (story role), Party/ (PC hooks and arcs)                    <- what the campaign is about
 Sessions/   Session_NN/ prep.md + recap.md                                                             <- what happens at the table
 Rules/  Templates/  Voice.md  Home.md
 ```
@@ -45,7 +45,9 @@ Rules/  Templates/  Voice.md  Home.md
 - Read-aloud text goes in `>` blockquotes.
 - DM-only asides use inline code: `` `GM Note:` ``.
 - Checks are tiered: list the skill and DC, then what each tier reveals.
-- Statblocks live in `StatBlocks/` as 5e Markdown, one creature per file.
+- Statblocks live in `StatBlocks/` as 5e Markdown, one creature per file. A unique homebrew NPC's statblock is named `<Name> (npc).md` so note names stay unique.
+- NPC notes have a tier (card, standard, major) and a scannable top: Look, Ideal / Bond / Flaw (one line each), Wants / Fear / Secret, Voice and mannerism. A dungeon puts its named NPCs in `World/Sites/<Site>/NPCs/` next to `StatBlocks/`; standalone NPCs go in `World/NPCs/`. A villain's story role lives in `Story/Villains/<Name>.md`, never in the World note. See `.claude/skills/npc/references/npc-format.md`.
+- Generation skills (`dungeon`, `npc`) ask one batch of interview questions first unless the DM says "go for it".
 - Session folders hold `prep.md` (scenes and plot points) and `recap.md` (narrative summary, written after play).
 
 ## Source material
