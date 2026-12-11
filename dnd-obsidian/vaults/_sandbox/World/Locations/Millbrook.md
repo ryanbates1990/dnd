@@ -20,4 +20,3 @@ tables: []
 ## Sites
 - [[The Hollow Mill Cellars]]
 - [[The Drowned Chapel]]
-- [[The Drowned Chapel 2]]

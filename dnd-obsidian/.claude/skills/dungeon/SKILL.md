@@ -18,8 +18,10 @@ All paths are relative to the `dnd-obsidian/` project root. `<vault>` is a folde
 ## 2. Story tie-in gate (mandatory)
 
 A site needs an **active premise** (something that comes to the party) and at least **two hooks**. Decide from the prompt and the vault:
-- If the prompt names a thread or quest launcher, or one is obvious from the active threads, continue.
-- If not, **ask one question and write nothing yet**: offer the vault's active threads, plus "a new quest launcher", and ask who or what brings the party there and why now.
+- **Continue without asking only if the prompt names** an existing thread, a quest-giver NPC, or a concrete hook. A single active thread in the vault does not count as naming one.
+- Otherwise **ask one question and write nothing yet**: offer the vault's active threads, plus "a new quest launcher", and ask who or what brings the party there and why now.
+- **If the DM answers with a new quest launcher** (no existing thread fits), create the missing story pieces as `status: draft` notes from the vault's templates: a thread in `Story/Threads/` (stakes, "Plan if the party does nothing" table, 3 secrets with empty "Found at", resolution options), a quest-giver NPC in `World/NPCs/` if the launcher is a character, and a parent location in `World/Locations/` if none exists. Never edit existing threads or NPCs. List every new note in your report as a proposal for the DM to keep or discard.
+- Once you have a thread, read its "Plan if the party does nothing" table and its secrets. The active premise and hooks must be consistent with that table (who acts when, where people are going). If the site pulls in a different direction, say so and ask instead of inventing a contradiction.
 
 ## 3. State assumptions, then draft
 
@@ -32,7 +34,7 @@ Follow `references/design-principles.md`. In order:
 2. **Node design:** room graph with at least 2 entrances and at least 1 loop; label every room pull, push, or both and barrier or destination; list exits.
 3. **Inhabitants:** per group: goal, Day 0 / 1 / 2 timeline, reaction trigger, toolbox, what happens if they flee or lose their leader. Several groups at odds (balkanized) when it fits.
 4. **Clues:** for each thread secret, three clues in different rooms; never require a secret door; no red herrings; include a fallback if the party stalls.
-5. **Encounters (CR-based; the table uses milestone leveling, no XP):** run `python tools/encounter_budget.py <party_level> <party_size>`. Keep each standard encounter's total monster CR near the "standard" figure and never above the "ceiling"; a boss may reach the ceiling. No single monster above the single-monster cap; give big monsters lieutenants or minions. Say how many combat encounters there are and where the party can rest.
+5. **Encounters (CR-based; the table uses milestone leveling, no XP):** run `python tools/encounter_budget.py <party_level> <party_size>`. Keep each standard encounter's total monster CR near the "standard" figure and never above the "ceiling"; a boss may reach the ceiling. No single monster above the single-monster cap; give big monsters lieutenants or minions. Each encounter is judged on its own against these figures (the party rests between fights). Default pacing for a small site: 3 to 4 combat encounters, at most one near the ceiling, the rest standard or easier, and at least one that can be avoided or talked through. State the count and where the party can rest. This pacing is a default for the DM to tune.
 6. **Room text:** full read-aloud (60-120 words, in the DM's voice per `Voice.md`) only for the entrance, set pieces, and the boss. Everything else: terse bullets with one concrete sensory detail. Avoid the phrases listed under "Avoid" in `Voice.md`.
 7. **Monsters:** every monster named in an encounter, inhabitant list or CR table must be a `[[wikilink]]` to a statblock note in the site's own `StatBlocks/` folder. For an official creature, run `python tools/statblock.py "<Creature>" "<vault>/World/Sites/<Name>/StatBlocks" --parent "[[<Name>]]"` (pulls the SRD 5.2 text, CC-BY). If it exits 2 (not in the SRD), write a homebrew statblock there per `references/statblock-2024.md`, tuned from a similar-CR SRD creature and marked for DM review. Never leave a bare monster name.
 
@@ -44,7 +46,7 @@ Write `map.json` per `references/layout-guide.md` (include `entrances`), then ru
 python tools/mapgen.py <vault>/World/Sites/<Name>/map.json
 ```
 
-Fix every ERROR. Read the WARN lines: add a loop or entrance if missing; keep a chokepoint only if it is a deliberate barrier, and say so in the note. This writes `map.svg` and `map.mmd` next to the JSON.
+Pass only the JSON path; do not give an output argument (a second argument must be a `.svg` path, and `/dev/null` or other non-SVG paths are ignored). Set the map's `title` to exactly the site's folder name. Fix every ERROR. Read the WARN lines: add a loop or entrance if missing; keep a chokepoint only if it is a deliberate barrier, and say so in the note. This writes `map.svg` and `map.mmd` next to the JSON.
 
 ## 6. Write the files
 
@@ -53,11 +55,18 @@ Fix every ERROR. Read the WARN lines: add a loop or entrance if missing; keep a 
 - `<vault>/World/Sites/<Name>/StatBlocks/<Creature>.md` for every monster (SRD pulls and homebrew), one per file.
 
 Rules:
-- **Never overwrite an existing file.** If the name is taken, add a numeric suffix or ask.
-- **Link the site from its parent location** so it is not an orphan: append a `Sites:` line (or add to an existing one) at the end of the parent location note, such as `- Sites: [[Site Name]]`. This is the only edit to an existing note; show it in your report.
+- **Never overwrite an existing file.** If the site folder already exists, **ask** whether to make a variant. If the DM says yes, give the variant a distinct name and concept (not a copy): rename the folder, note title, `# heading`, and map `title` together, and write a fresh Summary. Do not create near-duplicate sites silently.
+- **Link the site from its parent location** so it is not an orphan: add a bullet to the parent note's existing `## Sites` list if it has one; otherwise append a `## Sites` section with `- [[Site Name]]`. This is the only edit to an existing note; show it in your report. (Notes you newly create in step 2 are not edits and may link the site directly.)
 - Do not edit the thread's secrets table. List proposed rows under "Secrets seeded" in the site note.
 - Link rule: a World note references Story notes only through the `threads` property. In the body, name the thread in plain text, not as a wikilink.
 
 ## 7. Verify and report
 
-Run `python tools/check_vault.py <vault>` and fix errors you caused. Then report briefly: concept, room list, encounters with total CR vs. the ceiling, homebrew needing review, assumptions, open decisions, and a suggestion to run the `tables` skill for random encounters.
+Run both checks and fix every error you caused:
+
+```
+python tools/check_site.py "<vault>/World/Sites/<Name>"
+python tools/check_vault.py <vault>
+```
+
+`check_site.py` verifies three clues per secret in different rooms, read-aloud length and Avoid-list phrases, encounter CR against the ceiling, linked statblocks, the map, no body links to Story notes, and the parent link. Then report briefly: concept, room list, encounters with total CR vs. the ceiling, homebrew needing review, assumptions, open decisions, and a suggestion to run the `tables` skill for random encounters.

@@ -19,7 +19,9 @@ def prof(c): return 2 + max(0, (int(c) - 1) // 4) if c >= 1 else 2
 
 def fetch(name):
     q = urllib.parse.urlencode({"name": name, "document__key": "srd-2024"})
-    with urllib.request.urlopen(f"{API}?{q}", timeout=20) as r:
+    # The API rejects Python's default user agent (403); identify with a generic client name.
+    req = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": "dnd-obsidian-statblock-tool/1.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as r:
         res = json.load(r)["results"]
     for c in res:
         if c["name"].lower() == name.lower():

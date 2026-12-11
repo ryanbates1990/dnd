@@ -333,7 +333,9 @@ if __name__ == "__main__":
     for w in warns + a["warnings"]: print("WARN ", w)
     print(f"rooms={a['rooms']} entrances={a['entrances']} loops={a['loops']} dead_end_rooms={a['dead_end_rooms']}")
     dest = sys.argv[2] if len(sys.argv) > 2 else sys.argv[1].rsplit(".", 1)[0] + ".svg"
+    if not dest.lower().endswith(".svg"):
+        sys.exit(f"output path must end in .svg (got {dest!r}); omit it to write next to the JSON")
     open(dest, "w", encoding="utf-8").write(render(spec))
-    mmd = dest.rsplit(".", 1)[0] + ".mmd"
+    mmd = dest[:-4] + ".mmd"
     open(mmd, "w", encoding="utf-8").write(mermaid(spec) + "\n")
     print("wrote", dest, "and", mmd)

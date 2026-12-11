@@ -30,7 +30,7 @@ Status key: `[ ]` not started, `[~]` in progress, `[x]` done.
 
 - [ ] **recap**: rough notes in, narrative summary out, plus state updates (thread status, secrets revealed, NPC status) and stubs for new entities
 - [ ] **prep**: session plan, scenes with tiered checks scaled to level, NPCs; reads party, threads, and voice
-- [x] **dungeon** (built, tested once): `.claude/skills/dungeon/` with references for node-based design principles (from The Alexandrian), 2024 statblocks, and map layout. Produces a site note (story tie-in, inhabitants with timelines and toolboxes, pull/push rooms, three clues per secret, CR check), `map.json`, `map.svg`, and a Mermaid node diagram. Tested against `vaults/_sandbox` (The Hollow Mill Cellars). Not yet tested: the "no story tie-in, so ask" path, the no-overwrite path, and a run as a registered skill (it loads at session start).
+- [x] **dungeon** (built; tested as a registered `/dungeon` skill in a separate session: tie-in question, normal run, and no-overwrite all passed; fixes from that test applied, including `tools/check_site.py`, an ask-before-variant rule, a thread-consistency check, and a stricter tie-in gate; monsters now link to SRD statblock notes pulled by `tools/statblock.py`): `.claude/skills/dungeon/` with references for node-based design principles (from The Alexandrian), 2024 statblocks, and map layout. Produces a site note (story tie-in, inhabitants with timelines and toolboxes, pull/push rooms, three clues per secret, CR check), `map.json`, `map.svg`, and a Mermaid node diagram. Tested against `vaults/_sandbox` (The Hollow Mill Cellars). Not yet tested: a second, genuinely different design on the same prompt (variant path), and the Hollow Mill Cellars sandbox site predates the statblock-link rule and fails `check_site.py` until its monsters are linked.
 - [ ] **tables**: combat and non-combat random encounters by terrain/region, tied to factions and active threads
 - [ ] **audit**: orphans, missing properties, unrevealed secrets, stale threads
 
@@ -52,6 +52,8 @@ Setup work (world seeding, villain design, hook web) starts as conversation. Tur
 
 - [ ] **Combat balancing:** check the CR benchmark against real play (does "standard" at about half the ceiling feel right?), add damage-by-level for hazards and traps, and tune the tiers
 - [ ] **Advanced maps:** go beyond rectangular rooms in `tools/mapgen.py` (stairs, water, pits, irregular caves, multiple levels, door swing arcs and secret-door symbols, locked/stuck/trapped door keys, fog/reveal versions) and reconsider richer art or other output formats
+
+- [ ] **Creature personhood:** give dungeon inhabitants more personality, especially bosses and the final encounter. Explore short dialogue options (what they want, what they say when the party arrives, bargains, threats, how they react when losing or at half HP, last words), voiced to `Voice.md`, so a fight can become a conversation. Decide whether this lives in the site template's Inhabitants section, in the statblock notes, or in a new `npc-voice` step of the dungeon skill.
 
 ## Open questions
 
