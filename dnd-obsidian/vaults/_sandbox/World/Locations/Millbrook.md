@@ -16,7 +16,3 @@ tables: []
 
 ## Notable NPCs
 - [[Maren Voss]], widow of the last Hollow Mill miller
-
-## Sites
-- [[The Hollow Mill Cellars]]
-- [[The Drowned Chapel]]
