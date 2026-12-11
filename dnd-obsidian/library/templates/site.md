@@ -72,6 +72,11 @@ Party: level  x  (total levels ). Ceiling (total CR):  Standard (about half):  S
 | Room | Monsters | Total CR | Within ceiling |
 |------|----------|----------|----------------|
 
+## Statblocks
+Embed every creature the site uses, so the site reads on one page. Official creatures live in `World/StatBlocks/`; homebrew, reskins, and NPC statblocks live in this site's `StatBlocks/`.
+
+![[Creature]]
+
 ## Review before play
 - Homebrew statblocks to review:
 - Assumptions made:

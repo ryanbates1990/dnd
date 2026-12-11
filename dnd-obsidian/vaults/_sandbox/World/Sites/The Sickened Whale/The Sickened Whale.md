@@ -103,6 +103,12 @@ flowchart LR
 - **Toolbox:** an [[Otyugh]] and two [[Spore Servant]]s.
 - **Reaction trigger:** the smell of meat. It can be bargained with using rations.
 
+### Osric Teague
+- **Goal:** get out alive and carry the shard to the ice demon to clear his debt.
+- **Toolbox:** [[Osric Teague]] (a navigator, see his NPC note), a map of the passages, and a demon-token that lets the shard be seen from outside.
+- **Reaction trigger:** the party moves toward the heart without him, or someone else touches the shard.
+- **If beaten or fleeing:** he runs for Room 8 and tries to grab the shard in the chaos.
+
 ### Winter wolf pack
 - **Goal:** come through the frost rift, kill the heat, and report to the demon.
 - **Toolbox:** two [[Winter Wolf]]s with a frost breath and a rime-scarred leader.
@@ -186,7 +192,7 @@ Entrance area and key rooms in full; everything else terse.
 **Role:** pull. **Type:** destination. **Exits:** 3, 4.
 
 - A drift of trinkets, bones, and wreckage from ages of passengers.
-- **Contents:** treasure (see rewards).
+- **Contents:** treasure (see rewards). [[Osric Teague]] has camped here for three weeks.
 - **Skill (DC):** Investigation DC 13 finds the good pieces.
 
 ### 10. Blowhole Chimney
@@ -226,9 +232,37 @@ Combat count: 4 (Rooms 2, 5, 7, 8), plus 2 avoidable (Rooms 3, 6). Rest: Room 3.
 | 2 | 6 [[Spore Servant]]s, 2 [[Violet Fungus]]s | 2 | yes (easy) |
 | 3 | [[Mother Loam (npc)]] and 2 [[Myconid Sprout]]s (social) | 2 | yes (easy) |
 | 5 | [[Otyugh]] and 2 [[Spore Servant]]s | 5.5 | yes (standard; avoidable) |
-| 6 | [[Fire Elemental]] | 5 | yes (standard; avoidable) |
+| 6 | [[Heartfire]] | 5 | yes (standard; avoidable) |
 | 7 | 2 [[Winter Wolf]]s | 6 | yes (standard) |
-| 8 | [[Shambling Mound]] and 4 [[Ice Mephit]]s | 7 | yes (boss) |
+| 8 | [[Rimebloom]] and 4 [[Ice Mephit]]s | 7 | yes (boss) |
+
+## Statblocks
+Official creatures live in `World/StatBlocks/`; homebrew, reskins, and NPCs live in this site's `StatBlocks/`. Embedded here so the site reads on one page.
+
+### Entrance and garden
+![[Shrieker Fungus]]
+
+![[Violet Fungus]]
+
+![[Spore Servant]]
+
+### Myconid Circle and Osric
+![[Myconid Sprout]]
+
+![[Mother Loam (npc)]]
+
+![[Osric Teague (npc)]]
+
+### Gut, heart, and tail
+![[Otyugh]]
+
+![[Heartfire]]
+
+![[Winter Wolf]]
+
+![[Rimebloom]]
+
+![[Ice Mephit]]
 
 ## Review before play
 - Homebrew statblocks to review: [[Spore Servant]], [[Myconid Sprout]], [[Mother Loam (npc)]].

@@ -4,7 +4,7 @@ status: draft
 creature_type: undead
 role: 
 cr: 1/4
-parent: "[[The Drowned Chapel]]"
+parent: 
 source: SRD 5.2 (CC-BY 4.0)
 review: official SRD, verify against the 2024 Monster Manual if in doubt
 ---

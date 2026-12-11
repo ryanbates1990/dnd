@@ -3,23 +3,23 @@ type: statblock
 status: draft
 creature_type: plant
 role: 
-cr: 1/4
-parent: "[[The Sickened Whale]]"
+cr: 0
+parent: 
 source: SRD 5.2 (CC-BY 4.0)
 review: official SRD, verify against the 2024 Monster Manual if in doubt
 ---
-> **Summary:** Violet Fungus, CR 1/4 plant. Official SRD 5.2 statblock; add one line on how it plays at your table.
+> **Summary:** Shrieker Fungus, CR 0 plant. Official SRD 5.2 statblock; add one line on how it plays at your table.
 
-# Violet Fungus
+# Shrieker Fungus
 *Medium Plant, Unaligned*
 
 **AC** 5  **Initiative** −5 (5)
-**HP** 18 (4d8)
+**HP** 13 (3d8)
 **Speed** 5 ft.
 
 | Ability | Score | Mod | Save |
 |---------|-------|-----|------|
-| STR | 3 | −4 | −4 |
+| STR | 1 | −5 | −5 |
 | DEX | 1 | −5 | −5 |
 | CON | 10 | +0 | +0 |
 | INT | 1 | −5 | −5 |
@@ -32,11 +32,10 @@ review: official SRD, verify against the 2024 Monster Manual if in doubt
 **Vulnerabilities** -
 **Senses** Blindsight 30 ft., Passive Perception 6
 **Languages** -
-**CR** 1/4 (PB +2)
+**CR** 0 (PB +2)
 
-## Actions
-**Multiattack.** The fungus makes two Rotting Touch attacks.
-**Rotting Touch.** Melee Attack Roll: +2, reach 10 ft. 4 (1d8) Necrotic damage.
+## Reactions
+**Shriek.** _Trigger:_ A creature or a source of Bright Light moves within 30 feet of the shrieker. _Response:_ The shrieker emits a shriek audible within 300 feet of itself for 1 minute or until the shrieker dies.
 
 `GM Note:`
 

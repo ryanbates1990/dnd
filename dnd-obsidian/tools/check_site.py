@@ -148,8 +148,12 @@ def main(folder):
                 if not links:
                     errs.append(f"{label}: monsters are not linked to statblocks")
                 for l in links:
-                    if not os.path.exists(os.path.join(folder, "StatBlocks", l + ".md")):
-                        errs.append(f"{label}: statblock StatBlocks/{l}.md missing")
+                    local = os.path.join(folder, "StatBlocks", l + ".md")
+                    shared = vault and glob.glob(os.path.join(vault, "World", "StatBlocks", l + ".md"))
+                    if not (os.path.exists(local) or shared):
+                        errs.append(f"{label}: statblock '{l}' not found in the site's StatBlocks/ or World/StatBlocks/")
+                    if f"![[{l}]]" not in secs.get("Statblocks", ""):
+                        warns.append(f"{label}: ![[{l}]] is not embedded under '## Statblocks'")
                 cm = re.search(r"(\d+)/(\d+)|\d+(?:\.\d+)?", r[ci])
                 if not cm:
                     warns.append(f"{label}: could not read Total CR from {r[ci]!r}"); continue

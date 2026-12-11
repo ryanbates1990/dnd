@@ -1,8 +1,9 @@
 # Statblocks (2024 / 5.5e)
 
 ## When to write one
-- **Official monsters:** link them ("2 [[Ghoul]]s") to a note in the site's `StatBlocks/` folder created with `tools/statblock.py`, which pulls the SRD 5.2 text (CC-BY 4.0). Do not copy Monster Manual text that is not in the SRD.
-- **Not in the SRD:** write a homebrew statblock in the same folder.
+- **Official monsters:** link them ("2 [[Ghoul]]s") to a note in the vault-wide `World/StatBlocks/` folder created with `tools/statblock.py`, which pulls the SRD 5.2 text (CC-BY 4.0) once and skips creatures the vault already has. A site embeds them with `![[Ghoul]]`. Do not copy Monster Manual text that is not in the SRD.
+- **Not in the SRD:** write a homebrew statblock in the site's own `StatBlocks/` folder (unique names only).
+- **Reskins and NPCs:** a small note in the site's `StatBlocks/` that embeds the official statblock (`![[Scout]]`) and lists the changes, named for the reskin (`Rimebloom`) or `<Name> (npc)`. Never copy the official text into a second note.
 - **Homebrew:** only for story-specific creatures (a boss, a unique inhabitant). Reskin an official monster when a reskin does the job and say so ("Ogre, reskinned as...").
 
 ## Layout

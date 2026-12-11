@@ -150,6 +150,21 @@ Party: level 3 x 4 (total levels 12). Ceiling (total CR): 3. Standard (about hal
 
 Four combat encounters if the party fights everything; two are avoidable. The party can rest in room 3.
 
+## Statblocks
+Official creatures live in `World/StatBlocks/`; embedded here so the site reads on one page.
+
+![[Zombie]]
+
+![[Scout]]
+
+![[Bandit]]
+
+![[Giant Crab]]
+
+![[Specter]]
+
+![[Ghoul]]
+
 ## Review before play
 - No homebrew statblocks. Statblocks for all six creatures are in this site's `StatBlocks/` folder, pulled from the SRD 5.2 (CC-BY 4.0).
 - Assumptions: small size, standard intensity; the sleepers here are a few Millbrook townsfolk (not Tam); gp amounts are placeholders.

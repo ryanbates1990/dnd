@@ -3,7 +3,9 @@
 
 Usage: python tools/statblock.py "<Creature>" <out_dir> [--parent "[[Site Name]]"]
 Looks the creature up on the Open5e API (document srd-2024, CC-BY 4.0) and writes
-<out_dir>/<Creature>.md in the project's statblock layout. Never overwrites a file.
+<out_dir>/<Creature>.md in the project's statblock layout. Never overwrites a file, and
+does nothing if a note with that name already exists anywhere in the vault (official
+creatures are shared: pull them into <vault>/World/StatBlocks once).
 Exit 0 = written or already present, 2 = not in the SRD (write a homebrew one instead),
 3 = network/API failure.
 """
@@ -81,6 +83,13 @@ def main():
     path = os.path.join(a.out_dir, f"{a.name}.md")
     if os.path.exists(path):
         print(f"exists, not overwritten: {path}"); return 0
+    root = os.path.abspath(a.out_dir)
+    while not os.path.exists(os.path.join(root, "Home.md")) and os.path.dirname(root) != root:
+        root = os.path.dirname(root)
+    if os.path.exists(os.path.join(root, "Home.md")):
+        for dp, _, fs in os.walk(root):
+            if f"{a.name}.md" in fs:
+                print(f"exists in vault, not pulled: {os.path.join(dp, a.name + '.md')}"); return 0
     try:
         c = fetch(a.name)
     except Exception as e:

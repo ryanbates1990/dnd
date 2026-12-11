@@ -4,7 +4,7 @@ status: draft
 creature_type: elemental
 role: 
 cr: 5
-parent: "[[The Sickened Whale]]"
+parent: 
 source: SRD 5.2 (CC-BY 4.0)
 review: official SRD, verify against the 2024 Monster Manual if in doubt
 ---
