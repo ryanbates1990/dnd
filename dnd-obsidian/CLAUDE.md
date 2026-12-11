@@ -57,3 +57,7 @@ The legacy notes live in the sibling folders `../Nightmare and the Nexus/` and `
 ## Git
 
 Obsidian's per-user state (`.obsidian/workspace*.json`) is ignored. The repo sits in OneDrive, so watch for sync conflict duplicates.
+
+## Other
+
+- Be sure to interview me to iron out details/decision while in planning mode. You are uncovering/building the requirements, not me
