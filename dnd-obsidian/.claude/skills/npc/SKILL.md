@@ -10,7 +10,7 @@ Drafts an NPC note the DM can run from at the table. The goal is less prep time,
 ## 1. Resolve the vault and load context
 
 - Use the vault the DM names. If there is more than one (ignoring `_sandbox` unless asked), ask which.
-- Read `<vault>/Voice.md`, and `<vault>/Home.md` if the NPC may fight (`party_level`, `party_size`). If the prompt names a location, site, or thread, read it (and the thread's secrets table). Read `<vault>/Rules/Balance.md` for DCs.
+- Read `<vault>/Voice.md` if the vault has one, otherwise `library/Voice.md`, and `<vault>/Home.md` if the NPC may fight (`party_level`, `party_size`). If the prompt names a location, site, or thread, read it (and the thread's secrets table). Read `<vault>/Rules/Balance.md` if present, otherwise `library/balance/Balance.md`, for DCs.
 - If the note already exists, do not overwrite it. If it is a `status: draft` note, ask before expanding it in place; never touch `status: canon`.
 
 ## 2. Interview (skippable)
@@ -29,7 +29,7 @@ Pick the tier by role (boss, faction leader, key NPC or villain: **major**; lieu
 
 ## 4. Write the note
 
-- Start from `library/templates/npc.md` (or the vault's `Templates/npc.md`), keeping only the sections the tier uses. `status: draft`.
+- Start from `library/templates/npc.md`, keeping only the sections the tier uses. `status: draft`.
 - Fill the quick view first: Look, Ideal, Bond, Flaw, Wants, Fear, Secret, Voice, Mannerism. One line each, specific to this person.
 - Taglines and arrival line in the DM's voice. Avoid the phrases under "Avoid" in `Voice.md`.
 - Major tier: Talk options (at least a Bargain row, each with an offer, fear, lever, skill and DC) and Fight reactions. Ask the dungeon or the DM whether the NPC is talkable; if not, the options are what the party could try and why it fails.
@@ -37,7 +37,7 @@ Pick the tier by role (boss, faction leader, key NPC or villain: **major**; lieu
 - Location: `World/NPCs/<Name>.md`, or `World/Sites/<Site>/NPCs/<Name>.md` for a site's inhabitants.
 - Link the NPC from its parent location or site note (append to its `## NPCs` or Inhabitants list). This is the only edit to an existing note; show it.
 - Link rule: never wikilink a Story note in the body. Name the thread in plain text; the `threads` property carries the link.
-- Story role is not written here. If the DM asks, offer a Story-layer note from `Templates/villain.md` in `Story/Villains/`. Do not write monologues.
+- Story role is not written here. If the DM asks, offer a Story-layer note from `library/templates/villain.md` in `Story/Villains/`. Do not write monologues.
 
 ## 5. Verify and report
 

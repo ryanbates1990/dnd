@@ -12,7 +12,7 @@ All paths are relative to the `dnd-obsidian/` project root. `<vault>` is a folde
 ## 1. Resolve the vault and load context
 
 - Use the vault the DM names. If there is more than one (ignoring `_sandbox` unless asked), ask which.
-- Read `<vault>/Home.md` (`party_level`, `party_size`), `<vault>/Voice.md`, `<vault>/Rules/Balance.md`, active threads in `<vault>/Story/Threads/` (read their secrets tables), and the target location in `World/Locations/` with its `parent` chain.
+- Read `<vault>/Home.md` (`party_level`, `party_size`), `<vault>/Voice.md` and `<vault>/Rules/Balance.md` if the vault has them (otherwise the shared `library/Voice.md` and `library/balance/Balance.md`), active threads in `<vault>/Story/Threads/` (read their secrets tables), and the target location in `World/Locations/` with its `parent` chain.
 - If `party_level` or `party_size` is empty, ask for them. The vault may be stale: say what you assumed.
 
 ## 2. Story tie-in gate (mandatory)
@@ -59,7 +59,7 @@ Pass only the JSON path; do not give an output argument (a second argument must 
 
 ## 6. Write the files
 
-- `<vault>/World/Sites/<Name>/<Name>.md` from `library/templates/site.md` (or the vault's `Templates/site.md`), `status: draft`. Put the `map.mmd` contents in the Mermaid block. Set `parent`, `threads`, `party_level`, `party_size`, `size_class`, `quest_launcher`. Leave `tables` empty.
+- `<vault>/World/Sites/<Name>/<Name>.md` from `library/templates/site.md`, `status: draft`. Put the `map.mmd` contents in the Mermaid block. Set `parent`, `threads`, `party_level`, `party_size`, `size_class`, `quest_launcher`. Leave `tables` empty.
 - `<vault>/World/Sites/<Name>/map.json`, `map.svg`, `map.mmd`.
 - `<vault>/World/StatBlocks/<Creature>.md` for each official creature not already there (shared by every site).
 - `<vault>/World/Sites/<Name>/StatBlocks/<Name>.md` for homebrew, reskins, and NPC statblocks, one per file.

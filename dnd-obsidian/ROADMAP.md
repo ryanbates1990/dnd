@@ -22,7 +22,7 @@ Status key: `[ ]` not started, `[~]` in progress, `[x]` done.
 - [x] Vault checker `tools/check_vault.py`: frontmatter parses, `type`/`status` present, wikilinks resolve, duplicate names, one-way layer rule, orphans
 - [x] Note templates in `library/templates/` (location, site, npc, thread, table, prep, recap) with the minimal property set and a summary line
 - [x] Graph bookmarks in `library/obsidian/bookmarks.json` (World, World + tables, Story, Session); copied into `vaults/raxivort/.obsidian/` for testing. Needs a check in Obsidian (reload, open the Bookmarks panel).
-- [x] Voice seed `library/Voice.seed.md`: traits, anti-patterns (generic AI prose in some old district notes), and verbatim samples from the DM's own writing
+- [x] Voice seed `library/Voice.md` (shared by every vault; a vault can override it): traits, anti-patterns (generic AI prose in some old district notes), and verbatim samples from the DM's own writing
 - [x] Balance: the table uses milestone leveling and balances by CR, so `tools/encounter_budget.py` implements the CR-based "lazy encounter benchmark" (ceiling, standard, single-monster cap) and `library/balance/Balance.md` documents it. The XP table was dropped. Damage-by-level for hazards is still TODO (see Later).
 - [x] Decide edition: 5.5e (2024 rules)
 

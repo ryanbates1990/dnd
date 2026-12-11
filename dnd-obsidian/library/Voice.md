@@ -2,9 +2,9 @@
 type: reference
 status: draft
 ---
-> **Summary:** Seed for a campaign's `Voice.md`: observed traits of the DM's own read-aloud, things to avoid, and verbatim samples (typos left as written). Copy into a new vault and extend as more samples appear.
+> **Summary:** The DM's voice for read-aloud and dialogue: observed traits, things to avoid, and verbatim samples (typos left as written). Shared by every vault; a vault may override it by adding its own `Voice.md`. Extend as more samples appear.
 
-# Voice (seed)
+# Voice
 
 ## Observed traits
 - Second person, present tense. Often says "you guys" when addressing the table.

@@ -16,6 +16,13 @@ except ImportError:
     sys.exit("PyYAML missing: pip install pyyaml")
 import mapgen, encounter_budget
 
+LIB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "library")
+
+def voice_path(vault):
+    """A vault's own Voice.md overrides the shared library/Voice.md."""
+    own = os.path.join(vault, "Voice.md") if vault else None
+    return own if own and os.path.exists(own) else os.path.join(LIB, "Voice.md")
+
 LINK = re.compile(r"\[\[([^\]]+)\]\]")
 
 def sections(body):
@@ -114,8 +121,8 @@ def main(folder):
         if not 60 <= n <= 120:
             errs.append(f"read-aloud is {n} words (need 60-120): {b[:50]}...")
     avoid = []
-    vp = os.path.join(vault, "Voice.md") if vault else None
-    if vp and os.path.exists(vp):
+    vp = voice_path(vault)
+    if os.path.exists(vp):
         v = open(vp, encoding="utf-8").read()
         am = re.search(r"##\s+Avoid(.*?)(?:\n##\s|\Z)", v, re.S)
         avoid = [re.sub(r"(\.\.\.|…)$", "", p).strip().lower() for p in re.findall(r'"([^"]+)"', am.group(1))] if am else []

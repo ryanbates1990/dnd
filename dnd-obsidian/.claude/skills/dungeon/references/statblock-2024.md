@@ -7,7 +7,7 @@
 - **Homebrew:** only for story-specific creatures (a boss, a unique inhabitant). Reskin an official monster when a reskin does the job and say so ("Ogre, reskinned as...").
 
 ## Layout
-Use `Templates/statblock.md`: name, *Size Type, Alignment*, AC, Initiative, HP, Speed, ability table (score, mod, save), Skills, Resistances, Immunities, Senses, Languages, CR and proficiency bonus, then Traits, Actions, Bonus Actions, Reactions (and Legendary Actions only for a true boss).
+Use `library/templates/statblock.md`: name, *Size Type, Alignment*, AC, Initiative, HP, Speed, ability table (score, mod, save), Skills, Resistances, Immunities, Senses, Languages, CR and proficiency bonus, then Traits, Actions, Bonus Actions, Reactions (and Legendary Actions only for a true boss).
 
 Set frontmatter `review: homebrew, needs DM review` on every statblock you write.
 

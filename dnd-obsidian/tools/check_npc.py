@@ -11,7 +11,7 @@ try:
     import yaml
 except ImportError:
     sys.exit("PyYAML missing: pip install pyyaml")
-from check_site import sections, table, find_vault, LINK
+from check_site import sections, table, find_vault, voice_path, LINK
 
 TIERS = ("card", "standard", "major")
 PLACEHOLDER = re.compile(r"one sentence\.|Line (one|two|three)\.|What they say when the party appears\.", re.I)
@@ -35,8 +35,8 @@ def bullets(text):
     return [l for l in text.splitlines() if re.match(r"\s*[-*]\s+\S", l)]
 
 def avoid_list(vault):
-    vp = os.path.join(vault, "Voice.md") if vault else None
-    if not vp or not os.path.exists(vp): return None
+    vp = voice_path(vault)
+    if not os.path.exists(vp): return None
     v = open(vp, encoding="utf-8").read()
     am = re.search(r"##\s+Avoid(.*?)(?:\n##\s|\Z)", v, re.S)
     return [re.sub(r"(\.\.\.|…)$", "", p).strip().lower() for p in re.findall(r'"([^"]+)"', am.group(1))] if am else []

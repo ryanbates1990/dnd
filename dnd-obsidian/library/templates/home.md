@@ -24,4 +24,4 @@ leveling: milestone
 - [[Session_01 Prep]]
 
 ## Reference
-- [[Voice]], [[Balance]]
+- Voice and balance rules are shared in `library/` (add a `Voice.md` or `Rules/Balance.md` here only to override them for this campaign).

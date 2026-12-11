@@ -1,0 +1,26 @@
+{
+  "types": {
+    "type": "text",
+    "status": "text",
+    "parent": "text",
+    "threads": "multitext",
+    "tables": "multitext",
+    "tier": "text",
+    "role": "text",
+    "faction": "text",
+    "statblock": "text",
+    "villain": "text",
+    "npc": "text",
+    "scale": "text",
+    "size_class": "text",
+    "quest_launcher": "text",
+    "party_level": "number",
+    "party_size": "number",
+    "leveling": "text",
+    "system": "text",
+    "creature_type": "text",
+    "cr": "text",
+    "review": "text",
+    "resolved": "checkbox"
+  }
+}
