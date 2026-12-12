@@ -10,7 +10,8 @@ Drafts an NPC note the DM can run from at the table. The goal is less prep time,
 ## 1. Resolve the vault and load context
 
 - Use the vault the DM names. If there is more than one, ask which.
-- Read `<vault>/Voice.md` if the vault has one, otherwise `library/Voice.md`, and `<vault>/Home.md` if the NPC may fight (`party_level`, `party_size`). If the prompt names a location, site, or thread, read it (and the thread's secrets table). Read `<vault>/Rules/Balance.md` if present, otherwise `library/balance/Balance.md`, for DCs.
+- Read `<vault>/Voice.md` if the vault has one, otherwise `library/Voice.md`, and `<vault>/Home.md` if the NPC may fight (`party_level`, `party_size`). If the prompt names a location, site, or thread, read it (and the thread's secrets table). Read `<vault>/Rules/Balance.md` if present, otherwise `library/balance/Balance.md`, for DCs. Read `library/Description.md` for Look and the arrival line, and `library/Clues.md` if the NPC holds any thread secret.
+- **Reuse before inventing.** List the NPCs already in the vault (`World/NPCs/` and every `World/Sites/*/NPCs/`; read each one's top lines). A recurring cast gives players shared history and makes a person feel real, so if an existing NPC could plausibly fill the role (same faction, location, or thread; or a minor face who could be promoted), offer them first, and say what would change (new agenda, new scene, higher tier). Only draft a new NPC if none fits or the DM prefers it, and say in the report which existing NPCs you considered. With "go for it", pick the best fit if there is a strong one, otherwise draft new and note why.
 - If the note already exists, do not overwrite it. If it is a `status: draft` note, ask before expanding it in place; never touch `status: canon`.
 
 ## 2. Interview (skippable)
@@ -21,7 +22,7 @@ Skip this step if the DM says "go for it", "just draft", or "no questions", or i
 3. **Voice:** how they sound, or "someone from my table".
 4. **Combat (ask only if they could fight):** how capable they are and how they fight.
 
-Merge or drop questions to stay at four.
+If the reuse check in step 1 found a plausible existing NPC, make question 1 "reuse [[Name]] or create someone new?" (recommend reuse). Merge or drop questions to stay at four.
 
 ## 3. Decide tier, state assumptions, draft
 
@@ -31,6 +32,7 @@ Pick the tier by role (boss, faction leader, key NPC or villain: **major**; lieu
 
 - Start from `library/templates/npc.md`, keeping only the sections the tier uses. `status: draft`.
 - Fill the quick view first: Look, Ideal, Bond, Flaw, Wants, Fear, Secret, Voice, Mannerism. One line each, specific to this person.
+- Standard and major: fill **Key Info** first (what the party should get from this NPC; clues as `type: fact → lead` per `library/Clues.md`, never a single-route chokepoint), then Knows. Add **Actions** and **Resources** only when they apply; omit the section otherwise. Roleplay tips are two or three bullets, each a different category, with no repeats of Voice, Mannerism, or I/B/F. Look is one or two sentences (action, clothing, one trait).
 - Taglines and arrival line in the DM's voice. Avoid the phrases under "Avoid" in `Voice.md`.
 - Major tier: Talk options (at least a Bargain row, each with an offer, fear, lever, skill and DC) and Fight reactions. Ask the dungeon or the DM whether the NPC is talkable; if not, the options are what the party could try and why it fails.
 - If the NPC can fight: link a statblock in the `statblock` property. Pull an official creature once with `python tools/statblock.py "<Creature>" "<vault>/World/StatBlocks"`, then write a small local note `<Name> (npc).md` (in the site's `StatBlocks/`, or `World/StatBlocks/` for a standalone NPC) that embeds it with `![[Creature]]` and lists any reskin changes; the `statblock` property links that note. If the creature is not in the SRD (exit 2), write a full homebrew statblock per `.claude/skills/dungeon/references/statblock-2024.md`, also named `<Name> (npc).md` so note names stay unique. Numbers never go inline in the NPC note.

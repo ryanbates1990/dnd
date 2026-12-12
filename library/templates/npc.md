@@ -12,7 +12,7 @@ statblock:
 
 # Name
 
-**Look:** one to three sentences, only what the party can see.
+**Look:** one or two sentences: what they are doing, what they wear, one physical trait.
 
 - **Ideal:** one sentence.
 - **Bond:** one sentence.
@@ -22,11 +22,20 @@ statblock:
 - **Secret:** what they would never volunteer.
 - **Voice:** how they sound. **Mannerism:** one physical habit to perform.
 
+## Key Info
+- What the party should get from them (clues, deal terms, discounts). Clues: `type: fact → lead`, and how it is earned (free, or skill and DC). Write `None; color only.` if no story function. (standard and major)
+
 ## Knows
-- What they can reveal, with the skill and DC if it has to be earned.
+- Other facts they can give, with the skill and DC if it has to be earned.
 
 ## Roleplay tips
-- Two or three short notes on how to play them. (standard and major)
+- Two or three bullets, each a different category: a physical habit, a way of speaking, a value or attitude. (standard and major)
+
+## Actions
+- Unprompted moves that drive a scene. Delete this section if they are purely reactive. (standard and major)
+
+## Resources
+- What they can give or spend: money, favors, access, people. Delete this section if none. (standard and major)
 
 ## Taglines
 > Line one.

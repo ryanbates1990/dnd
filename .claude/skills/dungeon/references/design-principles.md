@@ -21,6 +21,7 @@ Distilled in our own words from The Alexandrian's Adventure Design articles. Use
 - No red herrings; players invent their own. Keep a short checklist of conclusions and tick them only when the players have actually reached them.
 - Write revelations as short triggers, not explanations. Include a fallback: if the party stalls, an inhabitant acts and leaves a new clue.
 - Keep leads (point to a new place or person) separate from evidence (support a conclusion).
+- Clue types, the lead rule, and the stall event are in `library/Clues.md`; follow it when writing clues. This section covers only the dungeon-specific part: spread clues across rooms and keep every room reachable.
 - Sources: [Three Clue Rule](https://thealexandrian.net/wordpress/1118/roleplaying-games/three-clue-rule), [The Secret Life of Nodes](https://thealexandrian.net/?p=45263).
 
 ## 4. Inhabitants are actors, not a script

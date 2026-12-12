@@ -14,7 +14,7 @@ except ImportError:
 from check_site import sections, table, find_vault, voice_path, LINK
 
 TIERS = ("card", "standard", "major")
-PLACEHOLDER = re.compile(r"one sentence\.|Line (one|two|three)\.|What they say when the party appears\.", re.I)
+PLACEHOLDER = re.compile(r"one sentence\.|Line (one|two|three)\.|What they say when the party appears\.|What the party should get from them \(|Unprompted moves that drive a scene|What they can give or spend: money", re.I)
 SLOTS = {"fight starts": "start", "half hp": "half", "an ally falls": "ally", "flees or surrenders": "flee", "last words": "last"}
 
 def field(body, name):
@@ -75,13 +75,21 @@ def check(path):
     if not re.search(r"\*\*Mannerism:\*\*\s*\S", body): E("missing **Mannerism:** (on the Voice line)")
     if not field(body, "Secret"): (E if tier != "card" else W)("missing **Secret:** line")
     if tier != "card" and not field(body, "Look"): W("no **Look:** line")
+    look = field(body, "Look")
+    if look and len([s for s in re.split(r"(?<=[.!?])\s+", look) if s]) > 2: W("**Look:** is more than two sentences")
 
     tag = quotes(secs.get("Taglines", ""))
     need = 1 if tier == "card" else 3
     if len(tag) < need: E(f"{len(tag)} tagline(s); {tier} needs {need}")
     if tier != "card":
-        if len(bullets(secs.get("Roleplay tips", ""))) < 2: E("Roleplay tips needs at least 2 bullets")
+        rp = len(bullets(secs.get("Roleplay tips", "")))
+        if rp < 2: E("Roleplay tips needs at least 2 bullets")
+        elif rp > 3: W(f"Roleplay tips has {rp} bullets; keep it to 2-3, each a different category")
         if not bullets(secs.get("Knows", "")): E("Knows needs at least 1 bullet")
+        if not bullets(secs.get("Key Info", "")): E("Key Info needs at least 1 bullet (write 'None; color only.' if there is no story function)")
+        for ki in bullets(secs.get("Key Info", "")):
+            if re.search(r"→|->", ki) is None and not re.search(r"none;\s*color only", ki, re.I) and re.search(r"\b(static|flexible|proactive|reactive)\b", ki, re.I):
+                W("a Key Info clue has a type but no '→ lead'")
     combat = secs.get("Combat style", "").strip()
     sb = str(fm.get("statblock") or "")
     if combat and not sb and not combat.lower().startswith("not a combatant"): W("has a Combat style but no `statblock` property")

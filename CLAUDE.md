@@ -10,6 +10,7 @@ See [ROADMAP.md](ROADMAP.md) for planned work and open questions.
 - **Notes are ground truth.** Read the vault for party, story, and world state. Never rely on memory of earlier conversations.
 - **Drafts vs. canon.** Anything generated gets `status: draft` in frontmatter. Only the DM promotes it to `status: canon`. Never overwrite canon notes without asking.
 - **Match the DM's voice.** Read the shared `library/Voice.md` (or the vault's own `Voice.md` if it has one) before writing read-aloud text.
+- **Shape descriptions and clues by the shared guides.** `library/Description.md` (how read-aloud is structured) and `library/Clues.md` (clue types, leads, three independent routes). Voice sets tone; Description sets shape.
 - **Balance is looked up, not improvised.** Use `library/balance/Balance.md` (or the vault's `Rules/Balance.md` if it overrides it) for DC tiers, damage by level, and encounter budgets.
 
 ## Layout
@@ -26,7 +27,7 @@ you can ignore legacy_notes unless pointed there directly
 Planned structure inside each vault. Three layers, each viewable as its own graph by filtering on folder:
 
 ```
-World/      Regions, Locations, Sites (dungeons + rooms), NPCs, Factions, Items, Tables, StatBlocks   <- what exists in the world
+World/      Regions, Locations, Settlements (hamlet to city), Sites (dungeons + rooms), NPCs, Factions, Items, Tables, StatBlocks   <- what exists in the world
 Story/      Arcs, Threads, Secrets/Clues, Villains (story role), Party/ (PC hooks and arcs)                    <- what the campaign is about
 Sessions/   Session_NN/ prep.md + recap.md                                                             <- what happens at the table
 Home.md

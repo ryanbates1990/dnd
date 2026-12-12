@@ -3,7 +3,7 @@
 
 Usage: python tools/check_site.py "<vault>/World/Sites/<Name>"
 Checks (also NPCs/ via check_npc.py): frontmatter, map (valid, title = folder name, files exist, entrances/loops),
-three clues per secret in different rooms, read-aloud 60-120 words and no Avoid-list
+three clues per secret in different rooms (warns on missing type, lead, or stall event), an Encounter framing row per encounter, read-aloud 60-120 words and no Avoid-list
 phrases, encounter CR within the ceiling, monsters linked to statblocks in the site's
 StatBlocks folder, no body links to Story notes, and the parent location links to the site.
 Exit code 1 if any error. Requires PyYAML.
@@ -106,6 +106,15 @@ def main(folder):
             known = {str(x["id"]) for x in spec.get("rooms", [])}
             bad = rooms - known
             if bad: errs.append(f"secret '{r[0][:50]}' cites rooms not on the map: {sorted(bad)}")
+        clues = [c for c in r[1:] if c.strip()]
+        types = [re.search(r"\b(static|flexible|proactive|reactive)\b", c, re.I) for c in clues]
+        for c, t in zip(clues, types):
+            if not t: warns.append(f"secret '{r[0][:40]}': clue '{c[:40]}' has no type (static, flexible, proactive, reactive)")
+            if not re.search(r"→|->", c): warns.append(f"secret '{r[0][:40]}': clue '{c[:40]}' has no '→ lead'")
+        if clues and all(t and t.group(1).lower() == "static" for t in types):
+            warns.append(f"secret '{r[0][:40]}': every clue is static; make at least one flexible or proactive")
+    if not re.search(r"stall event\s*(\(.*?\))?\s*:\s*\S", secs.get("Secrets seeded", ""), re.I):
+        warns.append("no stall event under 'Secrets seeded' (something proactive that carries a new clue)")
 
     # read-aloud
     blocks, cur = [], []
@@ -167,6 +176,26 @@ def main(folder):
                 cr = int(cm.group(1)) / int(cm.group(2)) if cm.group(2) else float(cm.group(0))
                 if g and cr > g["ceiling"]:
                     errs.append(f"{label}: total CR {cr:g} exceeds the ceiling {g['ceiling']:g}")
+
+    # encounter framing: one row per encounter room
+    ft = table(secs.get("Encounter framing", ""))
+    if len(ft) < 2 or not any(any(c.strip() for c in r) for r in ft[1:]):
+        errs.append("no 'Encounter framing' table (why here, starts, notices first, reaction)")
+    else:
+        digits = lambda s: re.sub(r"\D", "", s)
+        framed = {digits(r[0]) for r in ft[1:] if r and digits(r[0])}
+        for r in et[1:] if len(et) > 1 else []:
+            if digits(r[0]) and digits(r[0]) not in framed:
+                errs.append(f"room {r[0]}: encounter has no row in 'Encounter framing'")
+        starts, notices = {"sign", "ambient", "sudden"}, {"party", "them", "both"}
+        ladder = {"friendly", "neutral", "cautious", "threatening", "hostile", "attacks"}
+        for r in ft[1:]:
+            if len(r) < 5 or not any(c.strip() for c in r): continue
+            if not r[1].strip(): errs.append(f"room {r[0]}: framing needs a 'why here' line")
+            if r[2].strip().lower() not in starts: warns.append(f"room {r[0]}: starts should be one of {sorted(starts)}")
+            if r[3].strip().lower() not in notices: warns.append(f"room {r[0]}: notices first should be one of {sorted(notices)}")
+            if r[4].strip().lower().split()[0:1] and r[4].strip().lower().split()[0].strip(".,") not in ladder:
+                warns.append(f"room {r[0]}: reaction should start with one of {sorted(ladder)}")
 
     # link rule + parent link
     if vault:

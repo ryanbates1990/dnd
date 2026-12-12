@@ -13,15 +13,15 @@ leveling: milestone
 ## Premise
 
 ## Party
-- [[PC name]]
+- *(link each PC note here, e.g. `[[PC name]]`)*
 
 ## Active threads
-- [[Thread name]]
+- *(link each active thread here, e.g. `[[Thread name]]`)*
 
 ## Where the party is now
 
 ## Run the session
-- [[Session_01 Prep]]
+- *(link the next session's prep note here)*
 
 ## Reference
 - Voice and balance rules are shared in `library/` (add a `Voice.md` or `Rules/Balance.md` here only to override them for this campaign).

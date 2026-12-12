@@ -54,23 +54,31 @@ Entrance area and key rooms in full; everything else terse.
 
 - **Skill (DC):** what it reveals
 - **Contents:** [[Statblock]] or official monster by name
-- **Hazards:**
-- **Clues:**
+- **Hazards:** (delete any line with nothing real to say)
+- **Clues:** `type: fact → lead`
 - `GM Note:`
 
 ### 2. Room name
 
 ## Secrets seeded
-Three clues per secret, in different rooms. Never depend on a secret door.
+Three clues per secret, in different rooms. Never depend on a secret door. Write each as `Room N, type: fact → lead` (types: static, flexible, proactive, reactive; at least one not static). See `library/Clues.md`.
 
-| Secret | Clue 1 (room) | Clue 2 (room) | Clue 3 (room) |
-|--------|---------------|---------------|---------------|
+| Secret | Clue 1 (room, type → lead) | Clue 2 | Clue 3 |
+|--------|----------------------------|--------|--------|
 |  |  |  |  |
+
+Stall event (carries a new clue if the party stalls):
 
 ## Encounters and CR
 Party: level  x  (total levels ). Ceiling (total CR):  Standard (about half):  Single monster cap: 
 | Room | Monsters | Total CR | Within ceiling |
 |------|----------|----------|----------------|
+
+## Encounter framing
+Starts: sign / ambient / sudden. Notices first: party / them / both. Reaction: Friendly, Neutral, Cautious, Threatening, Hostile, Attacks.
+| Room | Why here | Starts | Notices first | Reaction |
+|------|----------|--------|---------------|----------|
+|  |  |  |  |  |
 
 ## Statblocks
 Embed every creature the site uses, so the site reads on one page. Official creatures live in `World/StatBlocks/`; homebrew, reskins, and NPC statblocks live in this site's `StatBlocks/`.
