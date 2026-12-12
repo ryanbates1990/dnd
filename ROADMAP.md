@@ -16,16 +16,6 @@ Status key: `[ ]` not started, `[~]` in progress, `[x]` done.
 - **Scripts for deterministic work** (validation, link checks, encounter CR guide, DC lookups), **skills for judgment and creativity**.
 - A shared `library/` at project level (generic statblocks, tables, templates). Skills copy from it into a campaign vault, since wikilinks can't cross vaults.
 
-## Phase 0: Spikes and foundations
-
-- [x] **Battle map spike:** `tools/mapgen.py` renders a JSON room layout to a printable SVG (1 square = 1 inch by default; walls, doors, corridors, feature markers, legend). Rendered and checked with `tools/examples/maggot-lair.json`. Dungeon Scrawl dropped. Next: have the `dungeon` skill emit these layouts, and try richer features (stairs, water, pits).
-- [x] Vault checker `tools/check_vault.py`: frontmatter parses, `type`/`status` present, wikilinks resolve, duplicate names, one-way layer rule, orphans
-- [x] Note templates in `library/templates/` (location, site, npc, thread, table, prep, recap) with the minimal property set and a summary line
-- [x] Graph bookmarks in `library/obsidian/bookmarks.json` (World, World + tables, Story, Session); copied into `vaults/raxivort/.obsidian/` for testing. Needs a check in Obsidian (reload, open the Bookmarks panel).
-- [x] Voice seed `library/Voice.md` (shared by every vault; a vault can override it): traits, anti-patterns (generic AI prose in some old district notes), and verbatim samples from the DM's own writing
-- [x] Balance: the table uses milestone leveling and balances by CR, so `tools/encounter_budget.py` implements the CR-based "lazy encounter benchmark" (ceiling, standard, single-monster cap) and `library/balance/Balance.md` documents it. The XP table was dropped. Damage-by-level for hazards is still TODO (see Later).
-- [x] Decide edition: 5.5e (2024 rules)
-
 ## Phase 1: Core skills (target: about five)
 
 - [ ] **recap**: rough notes in, narrative summary out, plus state updates (thread status, secrets revealed, NPC status) and stubs for new entities
