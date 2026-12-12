@@ -5,11 +5,11 @@ description: Draft a D&D NPC note for a campaign vault (quest-giver, villain, bo
 
 # npc
 
-Drafts an NPC note the DM can run from at the table. The goal is less prep time, so the top of the note must scan in seconds. Read `references/npc-format.md` before writing. All paths are relative to the `dnd-obsidian/` project root; `<vault>` is a folder under `vaults/`.
+Drafts an NPC note the DM can run from at the table. The goal is less prep time, so the top of the note must scan in seconds. Read `references/npc-format.md` before writing. All paths are relative to the repo root; `<vault>` is a folder under `vaults/`.
 
 ## 1. Resolve the vault and load context
 
-- Use the vault the DM names. If there is more than one (ignoring `_sandbox` unless asked), ask which.
+- Use the vault the DM names. If there is more than one, ask which.
 - Read `<vault>/Voice.md` if the vault has one, otherwise `library/Voice.md`, and `<vault>/Home.md` if the NPC may fight (`party_level`, `party_size`). If the prompt names a location, site, or thread, read it (and the thread's secrets table). Read `<vault>/Rules/Balance.md` if present, otherwise `library/balance/Balance.md`, for DCs.
 - If the note already exists, do not overwrite it. If it is a `status: draft` note, ask before expanding it in place; never touch `status: canon`.
 

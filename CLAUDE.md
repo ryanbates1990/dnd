@@ -15,12 +15,13 @@ See [ROADMAP.md](ROADMAP.md) for planned work and open questions.
 ## Layout
 
 ```
-dnd-obsidian/
   CLAUDE.md
   ROADMAP.md
   vaults/
     <campaign>/        <- open this folder in Obsidian as a vault
 ```
+
+you can ignore legacy_notes unless pointed there directly
 
 Planned structure inside each vault. Three layers, each viewable as its own graph by filtering on folder:
 
@@ -54,7 +55,7 @@ Note templates live once in `library/templates/` and are read by the skills; vau
 
 ## Source material
 
-The legacy notes live in the sibling folders `../Nightmare and the Nexus/` and `../One_Shots/`. `Raxivort` is the best example of the DM's current prep style. Migrate from these rather than editing them in place.
+The legacy notes live in `legacy_notes/Nightmare and the Nexus/` and `legacy_notes/One_Shots/`. `Raxivort` is the best example of the DM's current prep style. Migrate from these rather than editing them in place.
 
 ## Git
 

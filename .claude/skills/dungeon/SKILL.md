@@ -7,11 +7,11 @@ description: Design a D&D 5.5e (2024) dungeon, lair, ruin, cellar, tomb, or buil
 
 Drafts a site for the DM to edit. The DM's goal is less prep time, so produce something usable and terse, not exhaustive. Read `references/design-principles.md` before designing, `../npc/references/npc-format.md` before writing any NPC, `references/layout-guide.md` before drawing the map, and `references/statblock-2024.md` before writing any homebrew creature.
 
-All paths are relative to the `dnd-obsidian/` project root. `<vault>` is a folder under `vaults/`.
+All paths are relative to the repo root. `<vault>` is a folder under `vaults/`.
 
 ## 1. Resolve the vault and load context
 
-- Use the vault the DM names. If there is more than one (ignoring `_sandbox` unless asked), ask which.
+- Use the vault the DM names. If there is more than one, ask which.
 - Read `<vault>/Home.md` (`party_level`, `party_size`), `<vault>/Voice.md` and `<vault>/Rules/Balance.md` if the vault has them (otherwise the shared `library/Voice.md` and `library/balance/Balance.md`), active threads in `<vault>/Story/Threads/` (read their secrets tables), and the target location in `World/Locations/` with its `parent` chain.
 - If `party_level` or `party_size` is empty, ask for them. The vault may be stale: say what you assumed.
 
